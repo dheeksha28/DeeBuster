@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #0B1642;
+  --navy-light: #16214F;
+  --gold: #FFC93C;
+  --blue: #2F5FFF;
+  --white: #FFFFFF;
+  --bg: #F4F6FB;
+  --text-muted: #8A94A6;
+  --border: #E7EAF3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: 'Baloo 2', sans-serif;
+}
+
+/* ===== Gradient background ===== */
+.db-blob-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 70% 0%, #2F5FFF 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, #FFC93C 0%, transparent 40%),
+    linear-gradient(160deg, #1a2a6b 0%, #0B1642 45%, #05070f 100%);
+}
+
+/* Card-level corner accent blobs (used inside the signup card) */
+.db-corner-blob {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 0;
+}
+
+.db-corner-blob--gold-tl {
+  width: 140px;
+  height: 140px;
+  background: var(--gold);
+  top: -50px;
+  left: -30px;
+}
+
+.db-corner-blob--blue-tl {
+  width: 60px;
+  height: 60px;
+  background: var(--blue);
+  top: -10px;
+  left: 70px;
+}
+
+.db-corner-blob--navy-br {
+  width: 150px;
+  height: 150px;
+  background: var(--navy);
+  bottom: -60px;
+  right: -40px;
+}
+
+.db-corner-blob--gold-br {
+  width: 40px;
+  height: 40px;
+  background: var(--gold);
+  bottom: 20px;
+  right: 60px;
+}
+
+/* ===== Reusable components ===== */
+
+.db-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.db-card {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 30px rgba(11, 22, 66, 0.08);
+  border: 1px solid var(--border);
+}
+
+.db-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 4px;
+}
+
+.db-subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.db-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.db-input {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--navy);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+}
+
+.db-input::placeholder {
+  color: #B4BBCA;
+}
+
+.db-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: var(--white);
+}
+
+.db-btn {
+  border: none;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.db-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.db-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.db-btn--primary {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(11, 22, 66, 0.25);
+}
+
+.db-btn--primary:hover:not(:disabled) {
+  background: var(--navy-light);
+}
+
+.db-btn--accent {
+  background: var(--blue);
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(47, 95, 255, 0.3);
+}
+
+.db-btn--accent:hover:not(:disabled) {
+  background: #1c4de6;
+}
+
+.db-btn--ghost {
+  background: var(--bg);
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+}
+
+.db-btn--danger {
+  background: #FFE8E8;
+  color: #E23F5C;
+}
+
+.db-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.db-badge--gold { background: #FFF3D6; color: #B8860B; }
+.db-badge--blue { background: #E5EBFF; color: var(--blue); }
+.db-badge--green { background: #E1F8EC; color: #1D9A5F; }
+.db-badge--red { background: #FFE8E8; color: #E23F5C; }
+
+.mono {
+  font-family: 'Inter', monospace;
+}
+/* ===== Dashboard shell layout ===== */
+.db-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.db-sidebar {
+  width: 220px;
+  background: var(--navy);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.db-sidebar-logo {
+  color: #fff;
+  font-family: 'Baloo 2', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  padding: 0 8px 24px;
+}
+
+.db-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: rgba(255,255,255,0.65);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.db-nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+
+.db-nav-item--active {
+  background: var(--blue);
+  color: #fff;
+}
+
+.db-sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.db-main {
+  flex: 1;
+  background: var(--bg);
+  padding: 28px 32px 60px;
+  min-width: 0;
+}
+
+.db-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.db-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.db-stat-card {
+  border-radius: 20px;
+  padding: 18px 20px;
+  color: #fff;
+}
+
+.db-stat-card--gold { background: linear-gradient(135deg, #FFC93C, #FFA93C); color: var(--navy); }
+.db-stat-card--blue { background: linear-gradient(135deg, #2F5FFF, #5A7FFF); }
+.db-stat-card--green { background: linear-gradient(135deg, #1D9A5F, #34C77E); }
+.db-stat-card--navy { background: linear-gradient(135deg, #0B1642, #223066); }
+
+.db-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 20px;
+}
+
+@media (max-width: 760px) {
+  .db-two-col { grid-template-columns: 1fr; }
+  .db-shell { flex-direction: column; }
+  .db-sidebar { width: 100%; height: auto; position: relative; flex-direction: row; overflow-x: auto; }
+  .db-sidebar-footer { display: none; }
+}
