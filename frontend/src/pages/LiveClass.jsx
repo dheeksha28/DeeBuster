@@ -4,6 +4,7 @@ import { LiveKitRoom, VideoConference } from '@livekit/components-react';
 import '@livekit/components-styles';
 import API from '../api/axios';
 import { AttendanceTable } from './LiveHome';
+import './LiveClass.css';
 
 const auth = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
 
@@ -28,19 +29,25 @@ function TeacherBar({ classId, onEnd }) {
   };
 
   return (
-    <div style={{ padding: 10, background: '#fff', color: '#111', maxHeight: '35vh', overflow: 'auto' }}>
-      <strong>Waiting: {waiting.length}</strong>{' '}
-      {waiting.length > 0 && <button onClick={() => decide('admit', { all: true })}>Admit all</button>}{' '}
-      <button onClick={() => setShow(!show)}>Attendance</button>{' '}
-      <button onClick={end} style={{ color: '#c00' }}>End class</button>
+    <div className="lc-bar">
+      <div className="lc-row">
+        <span className="lc-live">Live</span>
+        <span className="lc-count">{waiting.length} waiting</span>
+        <span className="lc-space" />
+        {waiting.length > 0 && <button className="lc-btn lc-yes" onClick={() => decide('admit', { all: true })}>Admit all</button>}
+        <button className="lc-btn" onClick={() => setShow(!show)}>{show ? 'Hide attendance' : 'Attendance'}</button>
+        <button className="lc-btn lc-end" onClick={end}>End class</button>
+      </div>
       {waiting.map((w) => (
-        <div key={w._id}>
-          {w.student.name}{' '}
-          <button onClick={() => decide('admit', { studentId: w.student._id })}>Admit</button>{' '}
-          <button onClick={() => decide('reject', { studentId: w.student._id })}>Reject</button>
+        <div key={w._id} className="lc-request">
+          <span className="lc-avatar">{w.student.name.charAt(0).toUpperCase()}</span>
+          <span><strong>{w.student.name}</strong> wants to join</span>
+          <span className="lc-space" />
+          <button className="lc-btn lc-yes" onClick={() => decide('admit', { studentId: w.student._id })}>Admit</button>
+          <button className="lc-btn lc-no" onClick={() => decide('reject', { studentId: w.student._id })}>Reject</button>
         </div>
       ))}
-      {show && <AttendanceTable classId={classId} />}
+      {show && <div className="lc-panel"><AttendanceTable classId={classId} /></div>}
     </div>
   );
 }
@@ -73,10 +80,18 @@ export default function LiveClass({ role }) {
   }, [classId, teacher]);
 
   if (!conn) {
+    const waiting = message.startsWith('Waiting') || message.startsWith('Connecting');
     return (
-      <div style={{ textAlign: 'center', padding: 60 }}>
-        <h3>{message}</h3>
-        <button className="db-btn db-btn--ghost" onClick={back}>Back</button>
+      <div className="lc-lobby">
+        <div className={waiting ? 'lc-orb lc-pulse' : 'lc-orb'}>{waiting ? '🎓' : '🚪'}</div>
+        <h2 role="status">{message}</h2>
+        {waiting && (
+          <>
+            <p>Stay on this page. You’ll enter automatically.</p>
+            <div className="lc-dots" aria-hidden="true"><i /><i /><i /></div>
+          </>
+        )}
+        <button className="lc-btn" onClick={back}>Back</button>
       </div>
     );
   }
@@ -89,7 +104,7 @@ export default function LiveClass({ role }) {
         token={conn.token}
         connect
         audio={false}
-        video={false}
+        video={true}
         onDisconnected={back}
         onError={(e) => console.error(e)}
         data-lk-theme="default"
