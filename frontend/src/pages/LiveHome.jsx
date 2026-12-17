@@ -33,23 +33,41 @@ export default function LiveHome({ role }) {
   const [mine, setMine] = useState([]);
   const [open, setOpen] = useState('');
   const [error, setError] = useState('');
+  const [code, setCode] = useState('');
+
+  const join = async (e) => {
+    e.preventDefault();
+    setError('');
+    try {
+      const { data } = await API.post('/live/join-by-code', { joinCode: code }, auth());
+      navigate(`/student/live/${data.classId}`);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Could not join');
+    }
+  };
 
   useEffect(() => {
     const fail = (e) => setError(e.response?.data?.message || 'Could not load');
-    API.get(teacher ? '/class/my' : '/class/joined', auth()).then((r) => setClasses(r.data)).catch(fail);
+    if (teacher) API.get('/class/my', auth()).then((r) => setClasses(r.data)).catch(fail);
     if (!teacher) API.get('/live/my-attendance', auth()).then((r) => setMine(r.data)).catch(fail);
   }, [teacher]);
 
   return (
     <div style={{ maxWidth: 800, margin: '0 auto', padding: 20 }}>
       <button className="db-btn db-btn--ghost" onClick={() => navigate(`/${role}-dashboard`)}>← Dashboard</button>
-      <h2>Live Classes</h2>
+      <h2>{teacher ? 'Live Classes' : 'Join Class'}</h2>
+      {!teacher && (
+        <form onSubmit={join} className="db-card">
+          <input className="db-input" placeholder="Enter class code" value={code} onChange={(e) => setCode(e.target.value)} required />
+          <button type="submit" className="db-btn db-btn--primary">Join</button>
+        </form>
+      )}
       {error && <p style={{ color: '#E23F5C' }}>{error}</p>}
       {classes.map((c) => (
         <div key={c._id} className="db-card">
           <strong>{c.name}</strong>{' '}
           <button className="db-btn db-btn--primary" onClick={() => navigate(`/${role}/live/${c._id}`)}>
-            {teacher ? 'Start class' : 'Join live class'}
+            Start class
           </button>{' '}
           {teacher && (
             <button className="db-btn db-btn--ghost" onClick={() => setOpen(open === c._id ? '' : c._id)}>Attendance</button>

@@ -72,6 +72,15 @@ async function endSession(session) {
   await rooms().deleteRoom(String(session._id)).catch(() => {}); // room may already be gone
 }
 
+// STUDENT: join with the class code, even if already joined before
+router.post('/join-by-code', auth, wrap(async (req, res) => {
+  if (req.user.role !== 'student') return res.status(403).json({ message: 'Only students can join classes' });
+  const joinCode = String(req.body.joinCode || '').trim().toUpperCase();
+  const found = await Class.findOneAndUpdate({ joinCode }, { $addToSet: { students: req.user.id } });
+  if (!found) return res.status(404).json({ message: 'Invalid join code' });
+  res.json({ classId: found._id });
+}));
+
 // TEACHER: start (or rejoin) the live class
 router.post('/:classId/start', teacher, wrap(async (req, res) => {
   let session = await activeSession(req.classDoc._id);
