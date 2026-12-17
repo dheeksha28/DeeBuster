@@ -58,6 +58,7 @@ function MyClasses() {
         <button className="db-nav-item" onClick={() => navigate('/teacher-dashboard')}>📊 Dashboard</button>
         <button className="db-nav-item db-nav-item--active">🏫 My Classes</button>
         <button className="db-nav-item" onClick={() => navigate('/teacher/attendance')}>📅 Attendance</button>
+        <button className="db-nav-item" onClick={() => navigate('/teacher/live')}>🎥 Live Classes</button>
       </div>
 
       <div className="db-main">

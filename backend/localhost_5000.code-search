@@ -1,0 +1,8 @@
+# Query: localhost:5000
+# ContextLines: 1
+
+1 result - 1 file
+
+const API = axios.create({
+  baseURL: `${import.meta.env.VITE_API_URL}/api`,
+});

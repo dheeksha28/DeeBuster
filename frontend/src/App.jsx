@@ -13,6 +13,8 @@ import JoinClass from './pages/JoinClass';
 import QuizDetails from './pages/QuizDetails';
 import QuizReview from './pages/QuizReview';
 import LeetcodeHub from './pages/LeetcodeHub';
+import LiveHome from './pages/LiveHome';
+import LiveClass from './pages/LiveClass';
 
 function App() {
   return (
@@ -32,6 +34,10 @@ function App() {
         <Route path="/teacher/quiz/:quizId" element={<QuizDetails />} />
         <Route path="/quiz/:quizId/review" element={<QuizReview />} />
         <Route path="/practice-hub" element={<LeetcodeHub />} />
+        <Route path="/teacher/live" element={<LiveHome role="teacher" />} />
+<Route path="/student/live" element={<LiveHome role="student" />} />
+<Route path="/teacher/live/:classId" element={<LiveClass role="teacher" />} />
+<Route path="/student/live/:classId" element={<LiveClass role="student" />} />
       </Routes>
     </BrowserRouter>
   );

@@ -25,7 +25,7 @@ app.use('/api/attendance', attendanceRoutes);
 app.use('/api/avatar', avatarRoutes);
 app.use('/api/class', classRoutes);
 app.use('/api/leetcode', leetcodeRoutes);
-
+app.use('/api/live', require('./routes/live'));
 // Test route — confirms server is running
 app.get('/', (req, res) => {
   res.send('DeeBuster backend is running');
